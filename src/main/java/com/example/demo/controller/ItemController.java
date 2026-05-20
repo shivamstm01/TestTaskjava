@@ -26,13 +26,29 @@ public class ItemController {
     }
 
 
+    // @PostMapping
+    // public ItemsMst saveItem(@RequestBody ItemsMst item){
+    //     return itemService.saveitem(item);
+    // }
+
     @PostMapping
-    public ItemsMst saveItem(@RequestBody ItemsMst item){
-        return itemService.saveitem(item);
+    public ItemsMst saveItem(@RequestBody(required = false) ItemsMst item){
+        if (item == null) {
+         item=new ItemsMst();
+        item.setItemCd("ITEM01");
+        item.setItemName("Paracetamol");
+        item.setShortName("PCM");
+        item.setPharmacpNm("Paracetamol");
+        item.setItemTpCd("MED");
+        item.setItSubTpCd("TABLET");
+        item.setUomCd("TAB");
+        
+        
     }
+      return itemService.saveitem(item);
 
 
-
+    }
 
     
 }
